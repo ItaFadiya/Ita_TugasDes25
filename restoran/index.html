@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rasa Nusantara</title>
+
+    <!-- GOOGLE FONT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ICON -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      :root {
+        --primary: #1fa4c9;
+        --secondary: #0a4d63;
+        --bg: #7dd6f1;
+        --dark: #083644;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: #fff;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 7%;
+        background: rgba(31, 164, 201, 0.95);
+        z-index: 9999;
+      }
+      .navbar-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      .navbar-logo span {
+        color: var(--secondary);
+      }
+      .navbar-nav a {
+        margin: 0 1rem;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .navbar-extra a {
+        margin-left: 1rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* SEARCH */
+      .search-box {
+        position: absolute;
+        top: 100%;
+        right: 7%;
+        background: #fff;
+        padding: 0.5rem;
+        border-radius: 0.4rem;
+        display: none;
+      }
+      .search-box.active {
+        display: block;
+      }
+      .search-box input {
+        border: none;
+        outline: none;
+        padding: 0.4rem;
+      }
+
+      /* CART */
+      .cart {
+        position: fixed;
+        top: 80px;
+        right: -350px;
+        width: 300px;
+        background: #fff;
+        color: #000;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        transition: 0.3s;
+      }
+      .cart.active {
+        right: 20px;
+      }
+      .cart h3 {
+        text-align: center;
+      }
+      .cart ul {
+        list-style: none;
+        margin: 1rem 0;
+      }
+      .cart li {
+        display: flex;
+        justify-content: space-between;
+        margin: 0.4rem 0;
+        font-size: 0.9rem;
+      }
+      .cart-total {
+        text-align: center;
+        font-weight: bold;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        background: url("https://i.pinimg.com/736x/a4/6b/fb/a46bfb0b4c4c2ab78d359f4013bbdcd6.jpg")
+          center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 7%;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+      }
+      .hero h1 span {
+        color: var(--secondary);
+      }
+      .hero p {
+        max-width: 600px;
+        margin: 1rem auto;
+      }
+      .cta {
+        display: inline-block;
+        padding: 1rem 3rem;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        margin-top: 1rem;
+      }
+
+      /* SECTION */
+      section {
+        padding: 7rem 7% 3rem;
+      }
+      h2 {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: 2.6rem;
+        margin-bottom: 1rem;
+      }
+      h2 span {
+        color: var(--secondary);
+      }
+      .desc {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      /* MENU */
+      .category {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        margin: 3rem 0 1rem;
+      }
+      .menu .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2rem;
+      }
+      .menu-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        text-align: center;
+      }
+      .menu-card img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .menu-card button {
+        margin-top: 0.5rem;
+        padding: 0.5rem 1.5rem;
+        border: none;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 0.4rem;
+        cursor: pointer;
+      }
+
+      /* CONTACT */
+      .contact .row {
+        display: flex;
+        flex-wrap: wrap;
+        background: #e47171;
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+      .contact iframe {
+        width: 100%;
+        height: 300px;
+        border: 0;
+      }
+      .contact form {
+        flex: 1;
+        padding: 2rem;
+      }
+      .input-group {
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+        margin: 1rem 0;
+        padding: 1rem;
+        border-radius: 0.5rem;
+      }
+      .input-group input {
+        border: none;
+        outline: none;
+        background: none;
+        color: #fff;
+        margin-left: 1rem;
+        width: 100%;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--dark);
+        padding: 3rem;
+        text-align: center;
+        margin-top: 3rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-logo">Rasa<span>Nusantara</span></div>
+      <div class="navbar-nav">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#menu">Menu</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <div class="navbar-extra">
+        <a id="searchBtn"><i data-feather="search"></i></a>
+        <a id="cartBtn"><i data-feather="shopping-cart"></i></a>
+      </div>
+      <div class="search-box" id="searchBox">
+        <input type="text" id="searchInput" placeholder="Cari menu..." />
+      </div>
+    </nav>
+
+    <!-- CART -->
+    <div class="cart" id="cart">
+      <h3>Keranjang</h3>
+      <ul id="cartItems"></ul>
+      <div class="cart-total">Total: Rp <span id="total">0</span></div>
+    </div>
+
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+      <div>
+        <h1>Cita Rasa <span>Nusantara</span></h1>
+        <p>
+          Sajian khas Indonesia dengan bumbu rempah pilihan dari Sabang sampai
+          Merauke
+        </p>
+        <a href="#menu" class="cta">Lihat Menu</a>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang">
+      <h2><span>Tentang</span> Kami</h2>
+      <p class="desc">
+        Rasa Nusantara menyajikan masakan tradisional Indonesia dengan resep
+        turun-temurun, menghadirkan cita rasa autentik dan suasana hangat untuk
+        keluarga.
+      </p>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+      <h2><span>Menu</span> Nusantara</h2>
+      <p class="desc">Lengkap dari makanan utama sampai minuman tradisional</p>
+
+      <!-- MAKANAN UTAMA -->
+      <h3 class="category">🍛 Makanan Utama</h3>
+      <div class="row">
+        <div class="menu-card" data-name="Gudeg Jogja" data-price="28000">
+          <img
+            src="https://i.pinimg.com/1200x/61/00/01/6100014a2a5d5f86eec4f62fdaef055f.jpg"
+          />
+          <h4>Gudeg Jogja</h4>
+          <p>Rp 28.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Rendang Padang" data-price="38000">
+          <img
+            src="https://i.pinimg.com/736x/d0/aa/52/d0aa521546872cba34257b91c71589f7.jpg"
+          />
+          <h4>Rendang Padang</h4>
+          <p>Rp 38.000</p>
+          <button>Tambah</button>
+        </div>
+        <div
+          class="menu-card"
+          data-name="Nasi Goreng Kampung"
+          data-price="22000"
+        >
+          <img
+            src="https://i.pinimg.com/736x/1f/be/6f/1fbe6f0ee14730e2549be1d0017a5438.jpg"
+          />
+          <h4>Nasi Goreng Kampung</h4>
+          <p>Rp 22.000</p>
+          <button>Tambah</button>
+        </div>
+        <div
+          class="menu-card"
+          data-name="Soto Ayam Lamongan"
+          data-price="25000"
+        >
+          <img
+            src="https://i.pinimg.com/1200x/0d/8b/45/0d8b45bef255e6dab4d640eaf1bdf20b.jpg"
+          />
+          <h4>Soto Ayam Lamongan</h4>
+          <p>Rp 25.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Rawon Surabaya" data-price="30000">
+          <img
+            src="https://i.pinimg.com/736x/07/8f/dc/078fdc23a955bda0b681c5378a2d892b.jpg"
+          />
+          <h4>Rawon Surabaya</h4>
+          <p>Rp 30.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Bakso Urat" data-price="23000">
+          <img
+            src="https://i.pinimg.com/1200x/73/f5/05/73f50511cfc5cb9f53288253f1ab4ad4.jpg"
+          />
+          <h4>Bakso Urat</h4>
+          <p>Rp 23.000</p>
+          <button>Tambah</button>
+        </div>
+      </div>
+
+      <!-- LAUK -->
+      <h3 class="category">🍗 Lauk Pauk</h3>
+      <div class="row">
+        <div class="menu-card" data-name="Sate Ayam Madura" data-price="27000">
+          <img
+            src="https://i.pinimg.com/736x/6b/0e/49/6b0e4913e0ad120776bb65757180ad84.jpg"
+          />
+          <h4>Sate Ayam Madura</h4>
+          <p>Rp 27.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Ayam Geprek" data-price="22000">
+          <img
+            src="https://i.pinimg.com/736x/94/61/9e/94619e07ba12a0e347ab5b831f3fd1bd.jpg"
+          />
+          <h4>Ayam Geprek</h4>
+          <p>Rp 22.000</p>
+          <button>Tambah</button>
+        </div>
+        <div
+          class="menu-card"
+          data-name="Ayam Bakar Taliwang"
+          data-price="30000"
+        >
+          <img
+            src="https://i.pinimg.com/1200x/e0/7a/1e/e07a1e4e9c6fc1ac0c7e2f3e3a8637d3.jpg"
+          />
+          <h4>Ayam Bakar Taliwang</h4>
+          <p>Rp 30.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Gurame Goreng" data-price="30000">
+          <img
+            src="https://i.pinimg.com/1200x/63/60/c4/6360c46cfbe7f42f1152fafa3956d0a7.jpg"
+          />
+          <h4>Gurame Goreng</h4>
+          <p>Rp 30.000</p>
+          <button>Tambah</button>
+        </div>
+      </div>
+
+      <!-- SAYUR -->
+      <h3 class="category">🥬 Sayuran</h3>
+      <div class="row">
+        <div class="menu-card" data-name="Sayur Asem" data-price="15000">
+          <img
+            src="https://i.pinimg.com/736x/88/4a/74/884a747c7b5601ef7803a8b1693c2fa2.jpg"
+          />
+          <h4>Sayur Asem</h4>
+          <p>Rp 15.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Tumis Kangkung" data-price="14000">
+          <img
+            src="https://i.pinimg.com/1200x/e2/33/70/e23370da5d06c784c091e8c3a56c9171.jpg"
+          />
+          <h4>Tumis Kangkung</h4>
+          <p>Rp 14.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Urap Sayur" data-price="15000">
+          <img
+            src="https://i.pinimg.com/1200x/62/f8/ab/62f8ab9df69b3eb7e8173ab38a658527.jpg"
+          />
+          <h4>Urap Sayur</h4>
+          <p>Rp 15.000</p>
+          <button>Tambah</button>
+        </div>
+      </div>
+
+      <!-- SNACK -->
+      <h3 class="category">🍟 Snack</h3>
+      <div class="row">
+        <div class="menu-card" data-name="Tempe Mendoan" data-price="12000">
+          <img
+            src="https://i.pinimg.com/1200x/d0/9e/c9/d09ec943e0dbb62985303cadb359a6ed.jpg"
+          />
+          <h4>Tempe Mendoan</h4>
+          <p>Rp 12.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Tahu Isi" data-price="10000">
+          <img
+            src="https://i.pinimg.com/736x/b8/0b/1c/b80b1c482613dcc627bca15f907c247b.jpg"
+          />
+          <h4>Tahu Isi</h4>
+          <p>Rp 10.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Pisang Goreng" data-price="10000">
+          <img
+            src="https://i.pinimg.com/1200x/cc/25/23/cc25236a216e164e3e0bc953af7f7baf.jpg"
+          />
+          <h4>Pisang Goreng</h4>
+          <p>Rp 10.000</p>
+          <button>Tambah</button>
+        </div>
+      </div>
+
+      <!-- MINUMAN -->
+      <h3 class="category">🥤 Minuman</h3>
+      <div class="row">
+        <div class="menu-card" data-name="Es Cendol" data-price="12000">
+          <img
+            src="https://i.pinimg.com/736x/49/4a/b6/494ab6325e687b39a275ddbe7c2fbc0d.jpg"
+          />
+          <h4>Es Cendol</h4>
+          <p>Rp 12.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Teh Poci" data-price="6000">
+          <img
+            src="https://i.pinimg.com/736x/1d/33/fc/1d33fc46e52e996cea629272b7907882.jpg"
+          />
+          <h4>Teh Poci Hangat</h4>
+          <p>Rp 6.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Es Jeruk" data-price="10000">
+          <img
+            src="https://i.pinimg.com/736x/a8/83/3d/a8833db067e78f855128bc140180d7ad.jpg"
+          />
+          <h4>Es Jeruk Peras</h4>
+          <p>Rp 10.000</p>
+          <button>Tambah</button>
+        </div>
+        <div class="menu-card" data-name="Wedang Jahe" data-price="8000">
+          <img
+            src="https://i.pinimg.com/736x/91/e4/3b/91e43b0370c301a6630bf9557fb08a25.jpg"
+          />
+          <h4>Wedang Jahe</h4>
+          <p>Rp 8.000</p>
+          <button>Tambah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="contact" id="kontak">
+      <h2><span>Kontak</span> Kami</h2>
+      <div class="row">
+        <iframe
+          src="https://maps.google.com/maps?q=yogyakarta&t=&z=13&output=embed"
+        ></iframe>
+        <form>
+          <div class="input-group">
+            <i data-feather="user"></i><input type="text" placeholder="Nama" />
+          </div>
+          <div class="input-group">
+            <i data-feather="mail"></i
+            ><input type="email" placeholder="Email" />
+          </div>
+          <div class="input-group">
+            <i data-feather="phone"></i
+            ><input type="text" placeholder="No. HP" />
+          </div>
+          <button class="cta">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Rasa Nusantara</p>
+      <p>Designed with ❤️ by <b>Ita Fadiya</b></p>
+    </footer>
+
+    <script>
+      feather.replace();
+
+      /* SEARCH */
+      const searchBtn = document.getElementById("searchBtn");
+      const searchBox = document.getElementById("searchBox");
+      searchBtn.onclick = () => searchBox.classList.toggle("active");
+
+      /* CART */
+      let cart = [],
+        total = 0;
+      document.querySelectorAll(".menu-card button").forEach((btn) => {
+        btn.onclick = () => {
+          let card = btn.parentElement;
+          let name = card.dataset.name;
+          let price = parseInt(card.dataset.price);
+          cart.push({ name, price });
+          total += price;
+          renderCart();
+        };
+      });
+      document.getElementById("cartBtn").onclick = () => {
+        document.getElementById("cart").classList.toggle("active");
+      };
+      function renderCart() {
+        let list = document.getElementById("cartItems");
+        list.innerHTML = "";
+        cart.forEach((i) => {
+          list.innerHTML += `<li>${i.name}<span>${i.price}</span></li>`;
+        });
+        document.getElementById("total").innerText = total;
+      }
+    </script>
+  </body>
+</html>
